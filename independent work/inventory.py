@@ -1,4 +1,4 @@
-from ui import *
+from ui import * 
 
 MAIN_MENU= [
     "Посмотреть инвентарь",
@@ -15,11 +15,13 @@ INVENTORY = {
 }
 
 def show_inv():
+    """Вывод инвенторя"""
     print("В инвенторе лежит:")
     for number, (item, count) in enumerate(INVENTORY.items(), start=1):
         print(f"{number}. {item} - {count}шт.")
 
 def choose_item():
+    """Выбор предмета из инвенторя"""
     if not INVENTORY:
         print("Инвентарь пуст.")
         return
@@ -34,6 +36,7 @@ def choose_item():
     return list(INVENTORY)[number - 1]
 
 def add_inv():
+    """Добавление предмета в инвентарь"""
     if len(INVENTORY) >= 8:
         print("Инвентарь переполнен.  Выбросите один из предметов.")
         return
@@ -55,6 +58,7 @@ def add_inv():
     print("Предмет добавлен.")
 
 def remove_inv():
+    """Удаление предмета"""
     item = choose_item()
     if item is None:
         return
@@ -62,6 +66,7 @@ def remove_inv():
     print("Предмет убран.")
 
 def update_inv():
+    """Обновление предмета"""
     item = choose_item()
     if item is None:
         return
